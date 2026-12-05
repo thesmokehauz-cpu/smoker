@@ -5,50 +5,89 @@
   --hdr-glass: rgba(20, 14, 8, .55);
   --hdr-glass-strong: rgba(20, 14, 8, .75);
   --hdr-glass-border: rgba(255, 255, 255, .14);
-
+  --hdr-logo-top: -60px; 
+ 
+     
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
   padding: 14px 0;
-  background: transparent;              /* scroll ke baad bhi transparent */
+  background: transparent;
   transition: padding .4s ease;
 }
 
-/* Layout: logo | pill nav (center) | button */
+/* ===== Header Layout ===== */
 .site-header__bar {
+  position: relative;               /* logo is positioned against this */
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 24px;
+  min-height: 56px;                 /* bar height = nav height, NOT logo height */
 }
+
+.site-header__nav {
+  grid-column: 2;
+}
+
 .site-header__right {
+  grid-column: 3;
   justify-self: end;
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-/* ===== Logo (no border, no background) ===== */
+/* Desktop logo */
 .site-header__logo {
-  justify-self: start;
+  position: absolute;
+  left: 0;
+  top: var(--hdr-logo-top);
+  transform: none;
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   padding: 0;
   border: 0;
   background: none;
+  z-index: 3;
 }
+
+/* Scrolled state: logo chhota hota hai, to offset bhi kam karo */
+.site-header.is-scrolled {
+  --hdr-logo-top: -40px;
+}
+
+/* Laptop (≤1280px) */
+@media (max-width: 1280px) {
+  .site-header {
+    --hdr-logo-top: -50px;
+  }
+
+  .site-header.is-scrolled {
+    --hdr-logo-top: -35px;
+  }
+}
+
 .site-header__logo img {
-  height: 84px;
+  height: 252px;
   width: auto;
+  max-width: none;
   display: block;
-  /* soft shadow keeps the logo readable on any background, without any border */
+  object-fit: contain;
   filter: drop-shadow(0 2px 10px rgba(0, 0, 0, .65));
+  transform-origin: top left;
   transition: height .4s ease, transform .4s ease;
 }
-.site-header.is-scrolled .site-header__logo img { height: 58px; }
-.site-header__logo:hover img { transform: scale(1.05); }
 
-/* ===== Pill nav ===== */
+.site-header.is-scrolled .site-header__logo img {
+  height: 174px;
+}
+
+.site-header__logo:hover img {
+  transform: scale(1.04);
+}
+
+/* ===== Pill Navigation ===== */
 .site-header__nav {
   display: flex;
   align-items: center;
@@ -63,7 +102,6 @@
   transition: background .4s ease;
 }
 
-/* Scroll ke baad glass thoda gehra (sirf pill, header nahi) */
 .site-header.is-scrolled .site-header__nav {
   background: var(--hdr-glass-strong);
 }
@@ -80,7 +118,11 @@
   white-space: nowrap;
   transition: color .25s ease;
 }
-.site-header__link:hover { color: var(--hdr-gold); }
+
+.site-header__link:hover {
+  color: var(--hdr-gold);
+}
+
 .site-header__link::after {
   content: '';
   position: absolute;
@@ -93,11 +135,17 @@
   transform: scaleX(0);
   transition: transform .3s ease;
 }
-.site-header__link:hover::after,
-.site-header__link.is-active::after { transform: scaleX(1); }
-.site-header__link.is-active { color: var(--hdr-gold); }
 
-/* ===== Book a Table button ===== */
+.site-header__link:hover::after,
+.site-header__link.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-header__link.is-active {
+  color: var(--hdr-gold);
+}
+
+/* ===== Desktop CTA ===== */
 .site-header__cta {
   display: inline-flex;
   align-items: center;
@@ -110,15 +158,23 @@
   font-weight: 600;
   color: #1a1206;
   white-space: nowrap;
-  background: linear-gradient(180deg, var(--hdr-gold-light) 0%, var(--hdr-gold-dark) 100%);
+  background: linear-gradient(
+    180deg,
+    var(--hdr-gold-light) 0%,
+    var(--hdr-gold-dark) 100%
+  );
   box-shadow: 0 8px 22px rgba(224, 165, 44, .35);
   transition: transform .25s ease, box-shadow .25s ease;
 }
+
 .site-header__cta:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(224, 165, 44, .5);
 }
-.site-header__cta--mobile { display: none; }
+
+.site-header__cta--mobile {
+  display: none;
+}
 
 /* ===== Burger ===== */
 .site-header__burger {
@@ -138,6 +194,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
+
 .site-header__burger span {
   height: 2px;
   width: 100%;
@@ -145,68 +202,126 @@
   border-radius: 2px;
   transition: transform .3s ease, opacity .3s ease;
 }
-.site-header__burger.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.site-header__burger.is-open span:nth-child(2) { opacity: 0; }
-.site-header__burger.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
-.site-header__overlay { display: none; }
-
-/* ===== Laptop (chhoti screen) ===== */
-@media (max-width: 1280px) {
-  .site-header__bar { gap: 14px; }
-  .site-header__link { padding: 0 14px; font-size: .95rem; }
-  .site-header__cta { height: 48px; padding: 0 20px; font-size: .95rem; }
-  .site-header__nav { height: 50px; }
+.site-header__burger.is-open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
 }
 
-/* ===== Tablet + Mobile: floating glass pill header + side drawer ===== */
-@media (max-width: 1024px) {
-  .site-header { padding: 12px 0; }
+.site-header__burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
 
-  /* the whole bar becomes one rounded gold-bordered glass pill */
+.site-header__burger.is-open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.site-header__overlay {
+  display: none;
+}
+
+/* ===== Laptop ===== */
+@media (max-width: 1280px) {
+  .site-header__bar {
+    gap: 14px;
+  }
+
+  .site-header__logo img {
+    height: 210px;                  /* slightly smaller on laptops so it doesn't overlap nav */
+  }
+
+  .site-header.is-scrolled .site-header__logo img {
+    height: 150px;
+  }
+
+  .site-header__link {
+    padding: 0 14px;
+    font-size: .95rem;
+  }
+
+  .site-header__cta {
+    height: 48px;
+    padding: 0 20px;
+    font-size: .95rem;
+  }
+
+  .site-header__nav {
+    height: 50px;
+  }
+}
+
+/* ===== Tablet + Mobile ===== */
+@media (max-width: 1024px) {
+  .site-header {
+    padding: 12px 0;
+  }
+
   .site-header__bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 66px;
-    padding: 6px 10px 6px 12px;
-    border-radius: 26px;
-    background: linear-gradient(135deg, rgba(34, 22, 12, .78), rgba(12, 8, 5, .66));
+    height: 76px;                    /* compact fixed bar */
+    min-height: 0;
+    padding: 0 12px;
+    border-radius: 22px;
+    background: linear-gradient(
+      135deg,
+      rgba(34, 22, 12, .78),
+      rgba(12, 8, 5, .66)
+    );
     border: 1px solid rgba(242, 182, 50, .55);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06);
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, .45),
+      inset 0 1px 0 rgba(255, 255, 255, .06);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
   }
 
-  /* logo (same existing logo) sits on the LEFT inside the pill */
+  /* Logo goes back into flow, but negative margin keeps bar small */
   .site-header__logo {
-    position: static;
+    position: relative;
+    left: auto;
+    top: auto;
     transform: none;
-    justify-self: auto;
-    z-index: 2;
+    align-items: center;
+    z-index: 3;
   }
+
   .site-header__logo img,
   .site-header.is-scrolled .site-header__logo img {
-    height: 54px;
-    width: 54px;
+    height: 120px;
+    width: 120px;
+    max-width: none;
+    margin: -22px 0;                 /* 120 - 44 = 76px layout height */
     object-fit: contain;
     border-radius: 50%;
     filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .6));
   }
 
-  .site-header__right { margin-left: auto; gap: 10px; }
-  .site-header__cta--desktop { display: none; }
+  .site-header__nav,
+  .site-header__right {
+    grid-column: auto;
+  }
+
+  .site-header__right {
+    margin-left: auto;
+    gap: 10px;
+  }
+
+  .site-header__cta--desktop {
+    display: none;
+  }
 
   .site-header__burger {
     display: flex;
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     padding: 0 14px;
     border-radius: 50%;
     background: rgba(242, 182, 50, .08);
     border: 1.5px solid var(--hdr-gold);
   }
 
+  /* Side Drawer */
   .site-header__nav {
     position: fixed;
     inset: 0 0 0 auto;
@@ -228,8 +343,14 @@
     z-index: 2;
     overflow-y: auto;
   }
-  .site-header__nav.is-open { transform: none; }
-  .site-header.is-scrolled .site-header__nav { background: var(--coal, #0b0908); }
+
+  .site-header__nav.is-open {
+    transform: none;
+  }
+
+  .site-header.is-scrolled .site-header__nav {
+    background: var(--coal, #0b0908);
+  }
 
   .site-header__link {
     height: 54px;
@@ -237,9 +358,19 @@
     font-size: 1.1rem;
     border-bottom: 1px solid rgba(255, 255, 255, .08);
   }
-  .site-header__link::after { left: 0; right: auto; bottom: -1px; width: 100%; }
 
-  .site-header__cta--mobile { display: inline-flex; margin-top: 22px; width: 100%; }
+  .site-header__link::after {
+    left: 0;
+    right: auto;
+    bottom: -1px;
+    width: 100%;
+  }
+
+  .site-header__cta--mobile {
+    display: inline-flex;
+    margin-top: 22px;
+    width: 100%;
+  }
 
   .site-header__overlay {
     display: block;
@@ -251,15 +382,40 @@
     pointer-events: none;
     transition: opacity .35s ease;
   }
-  .site-header__overlay.is-open { opacity: 1; pointer-events: auto; }
+
+  .site-header__overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 /* ===== Phones ===== */
 @media (max-width: 480px) {
-  .site-header { padding: 10px 0; }
-  .site-header__bar { min-height: 62px; border-radius: 24px; padding: 5px 8px 5px 10px; }
+  .site-header {
+    padding: 10px 0;
+  }
+
+  .site-header__bar {
+    height: 68px;
+    border-radius: 20px;
+    padding: 0 10px;
+  }
+
   .site-header__logo img,
-  .site-header.is-scrolled .site-header__logo img { height: 50px; width: 50px; }
-  .site-header__burger { width: 46px; height: 46px; padding: 0 13px; }
-  .site-header__nav { width: 86vw; padding: 32px 22px; }
+  .site-header.is-scrolled .site-header__logo img {
+    height: 104px;
+    width: 104px;
+    margin: -18px 0;                 /* 104 - 36 = 68px layout height */
+  }
+
+  .site-header__burger {
+    width: 44px;
+    height: 44px;
+    padding: 0 12px;
+  }
+
+  .site-header__nav {
+    width: 86vw;
+    padding: 32px 22px;
+  }
 }

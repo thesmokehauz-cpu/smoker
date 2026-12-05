@@ -4,7 +4,7 @@ import hookahRed from '../assets/images/3.png';
 import torchLight from '../assets/images/2.png';
 import streetSign from '../assets/images/street-sign.png';
 import lounge from '../assets/images/4.png';
-import logo from '../assets/images/logo.png';
+import logo from '../assets/images/smoke_logo.png';
 
 // ---------- EDIT YOUR BUSINESS DETAILS HERE ----------
 export const business = {
