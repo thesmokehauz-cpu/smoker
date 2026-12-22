@@ -1,4 +1,3 @@
-
 import { Link } from 'react-router-dom';
 import { navLinks, images, business } from '../../data/siteData.js';
 import './Footer.css';
@@ -21,7 +20,7 @@ const InstagramIcon = () => (
   </svg>
 );
 
-const instagramUrl = 'https://www.instagram.com/p/Dft8L8HCrx4/';
+const instagramUrl = 'https://www.instagram.com/thesmokehauz_/';
 
 export default function Footer() {
   return (
@@ -45,7 +44,7 @@ export default function Footer() {
             href={instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Visit us on Instagram"
+            aria-label="Follow us on Instagram"
           >
             <InstagramIcon />
             <span>Follow us on Instagram</span>
